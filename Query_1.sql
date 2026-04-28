@@ -1,0 +1,13 @@
+INSERT INTO artwork (title, artist, date) VALUES ('Artwork 1', 'Artist 1', '2023-01-01');
+INSERT INTO artwork (title, artist, date) VALUES ('Artwork 13', 'Artist 1', '2023-01-01');
+INSERT INTO artwork (title, artist, date) VALUES ('Artwork 2', 'Artist 2', '2023-01-02');
+INSERT INTO artwork (title, artist, date) VALUES ('Artwork 3', 'Artist 3', '2023-01-03');
+INSERT INTO artwork (title, artist, date) VALUES ('Artwork 4', 'Artist 4', '2023-01-03');
+INSERT INTO artwork (title, artist, date) VALUES ('Artwork 5', 'Artist 5', '2023-01-03');
+INSERT INTO artwork (title, artist, date) VALUES ('Artwork 6', 'Artist 6', '2023-01-03');
+INSERT INTO artwork (title, artist, date) VALUES ('Artwork 7', 'Artist 7', '2023-01-03');
+INSERT INTO artwork (title, artist, date) VALUES ('Artwork 8', 'Artist 8', '2023-01-03');
+INSERT INTO artwork (title, artist, date) VALUES ('Artwork 9', 'Artist 9', '2023-01-03');
+INSERT INTO artwork (title, artist, date) VALUES ('Artwork 10', 'Artist 10', '2023-01-03');
+INSERT INTO artwork (title, artist, date) VALUES ('Artwork 11', 'Artist 11', '2023-01-03');
+INSERT INTO artwork (title, artist, date) VALUES ('Artwork 12', 'Artist 12', '2023-01-03');

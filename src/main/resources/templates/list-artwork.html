@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+<body>
+<!--Nếu là edit thì chuyển action sang /edit tương tự với delete-->
+<div th:if="${action == 'edit'}">
+    <form action="/edit" method="post" th:object="${artwork}">
+        <label for="title">Title:</label>
+        <input th:field="*{title}" placeholder="Tiêu đề..">
+        <br>
+        <label for="artist">Artist:</label>
+        <input th:field="*{artist}" placeholder="Tên tác giả..">
+        <br>
+        <label for="date">Title:</label>
+        <input th:field="*{date}">
+        <br>
+        <button type="submit">Edit</button>
+    </form>
+</div>
+
+<div th:if="${action == 'add'}">
+    <form action="/add" method="post">
+        <label for="title">Title:</label>
+        <input type="text" name="title" id="title" placeholder="Tiêu đề..">
+        <br>
+        <label for="artist">Artist:</label>
+        <input type="text" name="artist" id="artist" placeholder="Tên tác giả..">
+        <br>
+        <label for="date">Title:</label>
+        <input type="date" name="date" id="date">
+        <br>
+        <button type="submit">Add</button>
+    </form>
+</div>
+
+<!--Search theo tên tương đối và không phân biệt hoa thường dựa trên title hoặc artists-->
+<form action="/search" method="get">
+    <label for="title"></label>
+    <input type="text" name="title" placeholder="Tìm kiếm...">
+    <select name="artist" id="artists">
+        <option th:each="artist : ${artists}" th:text="${artist.artist}" ></option>
+    </select>
+    <button type="submit">Search</button>
+</form>
+<form action="/serch"></form>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Artist</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+<!--    Nếu danh sách rỗng thì thông báo không có sản phẩm nào-->
+    <tr th:if="${artworks.isEmpty()}">
+        <td colspan="4">Hiện chưa có sản phẩm nào trong triển lãm</td>
+    </tr>
+<!--Không hiện id mà hiêện thứ tự từ 1-->
+    <tr th:if="${!artworks.isEmpty()}" th:each="artwork : ${artworks}" >
+        <td th:text="${artwork.id}"></td>
+        <td th:text="${artwork.title}"></td>
+        <td th:text="${artwork.artist}"></td>
+        <td th:text="${artwork.date}"></td>
+        <td>
+            <button>
+                <a th:href="@{/edit(id=${artwork.id})}">Sửa</a>
+            </button>
+            <button>
+<!--                Truớc khi xoá sẽ có thông báo xác nhận xoá-->
+                <a th:href="@{/delete(id=${artwork.id}, page=${currentPage})}" onclick="return confirm('Bạn có chắc chắn muốn xóa tác phẩm này?')">Xoá</a>
+            </button>
+        </td>
+    </tr>
+    </tbody>
+    </table>
+
+<div th:if="${totalPages > 1}" class="mt-3">
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled' : ''">
+                <a class="page-link" th:href="@{/artwork(page=${currentPage - 1})}" tabindex="-1">Previous</a>
+            </li>
+
+            <li th:each="i : ${#numbers.sequence(0, totalPages - 1)}" 
+                class="page-item" 
+                th:classappend="${i == currentPage} ? 'active' : ''">
+                <a class="page-link" th:href="@{/artwork(page=${i})}" th:text="${i + 1}">1</a>
+            </li>
+
+            <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled' : ''">
+                <a class="page-link" th:href="@{/artwork(page=${currentPage + 1})}">Next</a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="text-center mt-2">
+        <small class="text-muted">
+            Showing <span th:text="${artworks.size()}">0</span> of <span th:text="${totalItems}">0</span> artworks
+            (Page <span th:text="${currentPage + 1}">1</span> of <span th:text="${totalPages}">1</span>)
+        </small>
+    </div>
+</div>
+</body>
+</html>
