@@ -48,6 +48,7 @@ public class ArtworkController {
         return "redirect:/artwork";
     }
 
+    // lỗi
     @GetMapping("/edit")
     public String editArtwork(@RequestParam("id") Long id, Model model) {
         model.addAttribute("artwork", artworkService.findById(id).orElse(null));
